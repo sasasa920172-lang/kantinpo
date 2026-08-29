@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="id"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260828-05-5fe3063","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/50d846425a1e5082.telemetry_sdk.js" integrity="sha512-Otbex+ztlVbcEGql0rXGd/3E3ee/hqAntg6DeuUEMG6pIPbXGOSvZbFZVzknAXi1tH/itQ+ijEhOTr2aWj6CXg=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Kantin</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --teal:#087f72; --deep:#064e45; --orange:#f97316; --cream:#f8f6ef; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"DM Sans",sans-serif; color:#173a36; }
+    button, input, select { font:inherit; }
+    button { cursor:pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #fbbf24; outline-offset:3px; }
+    .app-shell { width:100%; min-height:calc(100 * min(var(--vh, 1vh), 1vh)); background:#f8f6ef; }
+    .view { display:none; }
+    .view.active { display:block; animation:arrive .38s ease both; }
+    @keyframes arrive { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:translateY(0) } }
+    .header-bar { background:#064e45; color:white; position:sticky; top:0; z-index:20; }
+    .logo-mark { width:40px; height:40px; display:grid; place-items:center; border-radius:13px; background:#f97316; color:white; }
+    .hero-grid { background:radial-gradient(circle at 80% 0%,#c7f0dd 0,transparent 31%),linear-gradient(120deg,#e8f5ee 0%,#f8f6ef 60%); overflow:hidden; }
+    .hero-title { font-family:"Fraunces",serif; letter-spacing:-.04em; }
+    .benefit-icon { width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:#d8f1e6; color:#087f72; }
+    .menu-card { border:1px solid #dce9df; transition:transform .18s ease, box-shadow .18s ease; }
+    .menu-card:hover { transform:translateY(-3px); box-shadow:0 13px 28px rgba(6,78,69,.10); }
+    .food-emoji { width:58px; height:58px; display:grid; place-items:center; border-radius:17px; font-size:30px; background:#fff5e9; }
+    .qty-control button { width:32px; height:32px; display:grid; place-items:center; border-radius:9px; border:1px solid #bfd9cd; color:#087f72; background:white; }
+    .qty-control button:hover { background:#e8f5ee; }
+    .status { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+    .status-menunggu { background:#fff3d8; color:#985a00; }
+    .status-diterima { background:#d9f4e7; color:#05603d; }
+    .status-diproses { background:#dbeafe; color:#1d4ed8; }
+    .status-selesai { background:#ede9fe; color:#6d28d9; }
+    .status-dibatalkan { background:#fee2e2; color:#a12828; }
+    .toast { position:fixed; right:20px; bottom:20px; z-index:70; max-width:360px; transform:translateY(120px); opacity:0; transition:.28s ease; }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .modal-backdrop { display:none; position:fixed; inset:0; z-index:50; background:rgba(6,48,43,.58); padding:18px; align-items:center; justify-content:center; }
+    .modal-backdrop.open { display:flex; }
+    .receipt-paper { background:repeating-linear-gradient(0deg,#fff,#fff 24px,#fbfaf5 25px); }
+    .role-chip { background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.18); }
+    .filter-select { border:1px solid #bfd9cd; background:white; border-radius:10px; padding:9px 12px; color:#17443d; }
+    .hidden-soft { display:none!important; }
+    @media (max-width: 1023px) { .cart-panel { position:static!important; } }
+  </style>
+  <script src="/_sdk/b3bf9e8ac58e6ad6.data_sdk.js" type="text/javascript" integrity="sha512-otc1u9NYq9Ms5Jt//7vmhrrqR5CLPr8Jdgs6741gqniClfLMcfmC+jK/cKuQdhLv6G0esJ/FzaMS9tv0T/vj/Q=="></script>
+  <script src="/_sdk/a6de989e8af05ea5.resizing_sdk.js" type="text/javascript" integrity="sha512-cceAQMIleYr/3eg7o5WzN46w0HpgI1sxi+5kDUb7CmTjHEpgBtINDxtOpnNeUtujjui8NG0OSDgUMl0/E2lT2A=="></script>
+ </head>
+ <body data-template-id="__page-root" style="background: rgb(248, 246, 239);">
+  <div class="app-shell">
+   <header id="app-header" class="header-bar hidden-soft">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+     <button id="header-home" type="button" class="flex items-center gap-3 text-left" aria-label="Kembali ke halaman awal"> <span class="logo-mark"><i data-lucide="utensils" width="21"></i></span> <span> <strong class="block leading-none">E-MANKA</strong> <small data-template-id="header-subtitle" class="canva-text text-emerald-100" style="color: rgb(209, 250, 229); font-weight: 400; font-style: normal; font-size: 12px;">Pesan cepat, ambil saat istirahat</small> </span> </button>
+     <div class="flex items-center gap-2">
+      <span id="role-indicator" class="role-chip rounded-full px-3 py-1.5 text-xs font-semibold"></span> <button id="logout-button" data-template-id="logout-button" type="button" class="canva-button rounded-xl px-3 py-2 text-sm font-bold bg-orange-500 text-white hover:bg-orange-400" style="background: rgb(249, 115, 22); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Keluar</button>
+     </div>
+    </div>
+   </header>
+   <main>
+    <section id="landing-view" class="view active">
+     <div class="hero-grid w-full">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+       <div class="flex items-center gap-3 mb-12">
+        <span class="logo-mark"><i data-lucide="utensils" width="22"></i></span>
+        <div>
+         <h1 data-template-id="landing-brand" class="canva-text font-bold text-xl leading-none" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 20px;">E-MANKA</h1>
+         <p data-template-id="landing-kicker" class="canva-text text-sm mt-1" style="color: rgb(75, 99, 94); font-weight: 400; font-style: normal; font-size: 14px;">Kantin sekolah, lebih praktis</p>
+        </div>
+       </div>
+       <div class="grid lg:grid-cols-[1.12fr_.88fr] gap-10 items-center">
+        <div>
+         <p data-template-id="hero-eyebrow" class="canva-text font-bold uppercase tracking-[.15em] text-sm" style="color: rgb(8, 127, 114); font-weight: 700; font-style: normal; font-size: 14px;">PESAN. AMBIL. MAKAN.</p>
+         <h2 data-template-id="hero-title" class="canva-text hero-title text-4xl sm:text-6xl text-teal-950 mt-3 max-w-2xl" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 24px;">Waktu istirahat lebih nikmat tanpa antre panjang.</h2>
+         <p data-template-id="hero-description" class="canva-text text-lg leading-relaxed text-slate-600 mt-5 max-w-xl" style="color: rgb(71, 85, 105); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.5;">Pilih menu favorit, tentukan jam ambil, lalu pantau pesananmu dalam satu tempat.</p>
+         <div class="flex flex-col sm:flex-row gap-3 mt-8">
+          <button id="buyer-access" data-template-id="buyer-access" type="button" class="canva-button rounded-2xl px-6 py-4 font-bold shadow-lg shadow-emerald-900/10 bg-teal-700 text-white hover:bg-teal-800 flex items-center justify-center gap-2" style="background: rgb(8, 127, 114); color: rgb(255, 255, 255);"> <i data-lucide="shopping-bag" width="19"></i><span data-template-id="buyer-access-label" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Masuk sebagai Pembeli</span> </button> <button id="seller-access" data-template-id="seller-access" type="button" class="canva-button rounded-2xl px-6 py-4 font-bold border-2 border-teal-700 text-teal-800 bg-transparent hover:bg-emerald-100 flex items-center justify-center gap-2" style="background: rgb(232, 245, 238); color: rgb(7, 92, 82);"> <i data-lucide="layout-dashboard" width="19"></i><span data-template-id="seller-access-label" class="canva-text" style="color: rgb(7, 92, 82); font-weight: 700; font-style: normal; font-size: 16px;">Masuk sebagai Penjual</span> </button>
+         </div>
+         <p data-template-id="seller-helper" class="canva-text text-sm text-slate-500 mt-4" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 14px;">Gunakan akses penjual untuk membuka dashboard.</p>
+        </div>
+        <aside data-template-id="hero-panel" class="canva-panel rounded-[28px] p-6 sm:p-8 shadow-xl shadow-teal-950/10 bg-teal-950 text-white" style="background: rgb(6, 78, 69);">
+         <p data-template-id="hero-panel-label" class="canva-text font-bold uppercase text-xs tracking-[.14em] text-emerald-200" style="color: rgb(167, 243, 208); font-weight: 700; font-style: normal; font-size: 12px;">KENAPA E-KANTIN?</p>
+         <div class="mt-6 space-y-5">
+          <div class="flex items-center gap-4">
+           <span class="benefit-icon"><i data-lucide="clock-3"></i></span>
+           <div>
+            <h3 data-template-id="benefit-one-title" class="canva-text font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Atur waktu ambil</h3>
+            <p data-template-id="benefit-one-text" class="canva-text text-sm text-emerald-100 mt-1" style="color: rgb(209, 250, 229); font-weight: 400; font-style: normal; font-size: 14px;">Pesanan siap saat jam istirahatmu.</p>
+           </div>
+          </div>
+          <div class="flex items-center gap-4">
+           <span class="benefit-icon"><i data-lucide="wallet-cards"></i></span>
+           <div>
+            <h3 data-template-id="benefit-two-title" class="canva-text font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Metode bayar fleksibel</h3>
+            <p data-template-id="benefit-two-text" class="canva-text text-sm text-emerald-100 mt-1" style="color: rgb(209, 250, 229); font-weight: 400; font-style: normal; font-size: 14px;">Pilih simulasi QRIS atau bayar tunai.</p>
+           </div>
+          </div>
+          <div class="flex items-center gap-4">
+           <span class="benefit-icon"><i data-lucide="receipt-text"></i></span>
+           <div>
+            <h3 data-template-id="benefit-three-title" class="canva-text font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Receipt digital</h3>
+            <p data-template-id="benefit-three-text" class="canva-text text-sm text-emerald-100 mt-1" style="color: rgb(209, 250, 229); font-weight: 400; font-style: normal; font-size: 14px;">Status pesanan selalu mudah dipantau.</p>
+           </div>
+          </div>
+         </div>
+        </aside>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="buyer-login-view" class="view">
+     <div class="max-w-xl mx-auto px-5 py-10 sm:py-16">
+      <button id="back-from-login" data-template-id="back-button" type="button" class="canva-button text-teal-800 font-bold flex items-center gap-2 mb-7" style="color: rgb(7, 92, 82);"><i data-lucide="arrow-left" width="18"></i><span data-template-id="back-button-label" class="canva-text" style="color: rgb(7, 92, 82); font-weight: 700; font-style: normal; font-size: 16px;">Kembali ke halaman awal</span></button>
+      <div data-template-id="buyer-login-panel" class="canva-panel bg-white rounded-[26px] p-6 sm:p-9 shadow-xl shadow-teal-950/10 border border-emerald-100" style="background: rgb(255, 255, 255);">
+       <span class="inline-grid place-items-center w-12 h-12 rounded-2xl bg-emerald-100 text-teal-700"><i data-lucide="shopping-bag"></i></span>
+       <h2 data-template-id="buyer-login-title" class="canva-text text-3xl font-bold text-teal-950 mt-5" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 24px;">Masuk sebagai Pembeli</h2>
+       <p data-template-id="buyer-login-desc" class="canva-text text-slate-600 mt-2" style="color: rgb(71, 85, 105); font-weight: 400; font-style: normal; font-size: 16px;">Isi data singkat berikut untuk mulai memesan menu kantin.</p>
+       <form id="buyer-form" class="mt-7 space-y-5" novalidate="">
+        <div><label data-template-id="buyer-name-label" class="canva-text font-bold text-sm block mb-2" for="buyer-name" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Nama Pembeli</label><input id="buyer-name" type="text" required="" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white" autocomplete="name">
+        </div>
+        <div><label data-template-id="buyer-class-label" class="canva-text font-bold text-sm block mb-2" for="buyer-class" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Kelas</label><select id="buyer-class" required="" class="filter-select w-full"><option value="">Pilih kelas</option><option value="X-1">X-1</option><option value="X-2">X-2</option><option value="X-3">X-3</option><option value="XI">XI</option><option value="XII">XII</option><option value="Guru">Guru</option></select>
+        </div>
+        <div><label data-template-id="buyer-email-label" class="canva-text font-bold text-sm block mb-2" for="buyer-email" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Email</label><input id="buyer-email" type="email" required="" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white" autocomplete="email">
+        </div>
+        <div><label data-template-id="buyer-phone-label" class="canva-text font-bold text-sm block mb-2" for="buyer-phone" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Nomor Telepon</label><input id="buyer-phone" type="tel" required="" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white" autocomplete="tel">
+        </div>
+        <p id="buyer-form-error" class="text-sm font-semibold text-red-700 hidden-soft" aria-live="polite"></p><button data-template-id="buyer-login-submit" type="submit" class="canva-button w-full rounded-xl py-3.5 bg-teal-700 text-white font-bold hover:bg-teal-800" style="background: rgb(8, 127, 114); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Masuk ke Katalog</button>
+       </form>
+      </div>
+     </div>
+    </section>
+    <section id="catalog-view" class="view">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+       <div>
+        <p data-template-id="catalog-eyebrow" class="canva-text text-sm font-bold uppercase tracking-widest text-teal-700" style="color: rgb(8, 127, 114); font-weight: 700; font-style: normal; font-size: 13px;">KATALOG HARI INI</p>
+        <h2 data-template-id="catalog-title" class="canva-text text-3xl font-bold text-teal-950 mt-1" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 24px;">Pilih menu favoritmu</h2>
+        <p id="buyer-greeting" class="text-slate-600 mt-1"></p>
+       </div><button id="view-latest-order" data-template-id="latest-order-button" type="button" class="canva-button hidden-soft rounded-xl border border-teal-700 px-4 py-2.5 text-teal-800 font-bold bg-white" style="background: rgb(255, 255, 255); color: rgb(7, 92, 82); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Pesanan Terbaru</button>
+      </div>
+      <div class="grid lg:grid-cols-[1fr_360px] gap-7 items-start">
+       <section aria-labelledby="catalog-title">
+        <div id="menu-list" class="grid sm:grid-cols-2 gap-4"></div>
+       </section>
+       <aside class="cart-panel lg:sticky lg:top-24">
+        <div data-template-id="cart-panel" class="canva-panel bg-white rounded-[24px] border border-emerald-100 shadow-lg shadow-teal-950/5 p-5" style="background: rgb(255, 255, 255);">
+         <div class="flex items-center justify-between">
+          <h3 data-template-id="cart-title" class="canva-text text-xl font-bold text-teal-950" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 19px;">Keranjangmu</h3><span id="cart-count" class="rounded-full bg-orange-100 text-orange-700 px-2.5 py-1 text-xs font-bold">0</span>
+         </div>
+         <div id="cart-items" class="mt-4 space-y-3"></div>
+         <p id="cart-empty" data-template-id="cart-empty" class="canva-text text-sm text-slate-500 py-5 text-center" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 14px;">Keranjang masih kosong. Tambahkan menu dari katalog.</p>
+         <div class="border-t border-emerald-100 mt-4 pt-4 space-y-4">
+          <div class="flex justify-between"><span data-template-id="subtotal-label" class="canva-text text-slate-600" style="color: rgb(71, 85, 105); font-weight: 400; font-style: normal; font-size: 16px;">Subtotal</span><strong id="cart-subtotal">Rp0</strong>
+          </div>
+          <div><label data-template-id="pickup-label" class="canva-text text-sm font-bold block mb-2" for="pickup-time" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Jam pengambilan</label><select id="pickup-time" class="filter-select w-full"><option value="">Pilih jam pengambilan</option><option value="Istirahat Ke-1">Istirahat Ke-1</option><option value="Istirahat Ke-2">Istirahat Ke-2</option></select>
+          </div>
+          <fieldset><legend data-template-id="payment-label" class="canva-text text-sm font-bold mb-2" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Metode pembayaran</legend>
+           <div class="space-y-2"><label class="flex gap-3 items-center p-3 rounded-xl border border-emerald-100 cursor-pointer"><input type="radio" name="payment" value="QRIS"><span><b data-template-id="qris-option" class="canva-text" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">QRIS</b><small data-template-id="qris-helper" class="canva-text block text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 12px;">Langsung ambil setelah pembayaran demo.</small></span></label><label class="flex gap-3 items-center p-3 rounded-xl border border-emerald-100 cursor-pointer"><input type="radio" name="payment" value="Cash"><span><b data-template-id="cash-option" class="canva-text" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Cash</b><small data-template-id="cash-helper" class="canva-text block text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 12px;">Ambil dan bayar langsung di stand.</small></span></label>
+           </div>
+          </fieldset>
+          <div class="flex justify-between items-end"><span data-template-id="total-label" class="canva-text font-bold text-teal-950" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 16px;">Total</span><strong id="cart-total" class="text-2xl text-teal-800">Rp0</strong>
+          </div><button id="checkout-button" data-template-id="checkout-button" type="button" class="canva-button w-full rounded-xl py-3.5 bg-orange-500 text-white font-bold hover:bg-orange-600" style="background: rgb(249, 115, 22); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Lanjutkan Checkout</button>
+         </div>
+        </div>
+       </aside>
+      </div>
+     </div>
+    </section>
+    <section id="payment-view" class="view">
+     <div class="max-w-lg mx-auto px-5 py-10">
+      <button id="back-payment" data-template-id="back-button-payment" type="button" class="canva-button text-teal-800 font-bold flex gap-2 items-center mb-6" style="color: rgb(7, 92, 82);"><i data-lucide="arrow-left" width="18"></i><span data-template-id="back-button-payment-label" class="canva-text" style="color: rgb(7, 92, 82); font-weight: 700; font-style: normal; font-size: 16px;">Kembali ke keranjang</span></button>
+      <div data-template-id="payment-panel" class="canva-panel bg-white rounded-[27px] border border-emerald-100 shadow-xl shadow-teal-950/10 p-7 text-center" style="background: rgb(255, 255, 255);">
+       <span class="inline-grid place-items-center w-14 h-14 rounded-2xl bg-orange-100 text-orange-600"><i data-lucide="scan-line"></i></span>
+       <h2 id="payment-title" class="text-2xl font-bold text-teal-950 mt-5"></h2>
+       <p id="payment-description" class="text-slate-600 mt-2"></p>
+       <div id="qris-box" class="hidden-soft mt-6">
+        <img id="buyer-qris-image" data-template-id="buyer-qris-image" class="canva-image mx-auto hidden-soft w-48 h-48 object-contain rounded-2xl border border-emerald-100 p-3 bg-white" alt="QRIS pembayaran aktif" src="https://images.pexels.com/photos/4386370/pexels-photo-4386370.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400">
+        <div id="qris-demo-grid" class="mx-auto w-48 h-48 rounded-2xl border-[10px] border-teal-950 p-3 grid grid-cols-5 gap-1 bg-white" aria-label="Kode QR simulasi"><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span><span></span><span class="bg-teal-950"></span>
+        </div>
+        <p data-template-id="qris-demo-note" class="canva-text text-sm text-slate-500 mt-4" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 14px;">Kode ini hanya simulasi untuk pengalaman demo.</p><button id="pay-now-button" data-template-id="pay-now-button" type="button" class="canva-button w-full rounded-xl py-3.5 bg-teal-700 text-white font-bold mt-5 hover:bg-teal-800" style="background: rgb(8, 127, 114); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Bayar Sekarang</button>
+       </div>
+       <div id="cash-box" class="hidden-soft mt-6 rounded-2xl bg-orange-50 p-5 text-left">
+        <p data-template-id="cash-payment-note" class="canva-text text-orange-950 leading-relaxed" style="color: rgb(124, 45, 18); font-weight: 400; font-style: normal; font-size: 15px; line-height: 1.5;">Pesanan akan diteruskan ke kantin. Siapkan uang tunai dan bayar saat mengambil pesanan pada jam yang dipilih.</p><button id="cash-order-button" data-template-id="cash-order-button" type="button" class="canva-button w-full rounded-xl py-3.5 bg-orange-500 text-white font-bold mt-5 hover:bg-orange-600" style="background: rgb(249, 115, 22); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Buat Pesanan Cash</button>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="receipt-view" class="view">
+     <div class="max-w-2xl mx-auto px-5 py-9">
+      <div class="flex justify-between items-center mb-5"><button id="back-catalog" data-template-id="back-catalog-button" type="button" class="canva-button rounded-xl px-4 py-2.5 bg-teal-700 text-white font-bold" style="background: rgb(8, 127, 114); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Kembali ke Katalog</button><button id="receipt-home" data-template-id="receipt-home-button" type="button" class="canva-button text-teal-800 font-bold" style="color: rgb(7, 92, 82); font-weight: 700; font-style: normal; font-size: 16px;">Halaman Awal</button>
+      </div>
+      <article class="receipt-paper rounded-[25px] border border-emerald-100 shadow-xl shadow-teal-950/10 p-6 sm:p-8">
+       <div class="flex justify-between gap-3 border-b border-dashed border-emerald-200 pb-5">
+        <div>
+         <p data-template-id="receipt-brand" class="canva-text font-bold text-teal-800" style="color: rgb(8, 127, 114); font-weight: 700; font-style: normal; font-size: 13px;">E-KANTIN</p>
+         <h2 data-template-id="receipt-title" class="canva-text text-3xl font-bold text-teal-950 mt-1" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 24px;">E-Receipt</h2>
+        </div><span id="receipt-status"></span>
+       </div>
+       <div class="grid sm:grid-cols-2 gap-4 py-5 text-sm">
+        <div>
+         <p data-template-id="receipt-number-label" class="canva-text text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 13px;">Nomor pesanan</p><b id="receipt-number"></b>
+        </div>
+        <div>
+         <p data-template-id="receipt-buyer-label" class="canva-text text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 13px;">Pembeli</p><b id="receipt-buyer"></b><small id="receipt-class" class="block text-slate-600 mt-1"></small><small id="receipt-contact" class="block text-slate-600 mt-1"></small>
+        </div>
+        <div>
+         <p data-template-id="receipt-pickup-label" class="canva-text text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 13px;">Jam pengambilan</p><b id="receipt-pickup"></b>
+        </div>
+        <div>
+         <p data-template-id="receipt-method-label" class="canva-text text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 13px;">Metode pembayaran</p><b id="receipt-method"></b>
+        </div>
+       </div>
+       <div id="receipt-items" class="border-y border-dashed border-emerald-200 py-4 space-y-3"></div>
+       <div class="flex justify-between pt-5 text-lg"><strong data-template-id="receipt-total-label" class="canva-text text-teal-950" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 16px;">Total pembelian</strong><strong id="receipt-total" class="text-teal-800"></strong>
+       </div>
+       <p id="receipt-cancel-reason" class="hidden-soft mt-5 rounded-xl bg-red-50 text-red-800 p-3 text-sm"></p>
+       <p id="receipt-last-updated" data-template-id="receipt-last-updated" class="text-xs text-slate-500 mt-5" aria-live="polite" style="color: rgb(100, 116, 139); font-size: 12px;"></p>
+      </article>
+     </div>
+    </section>
+    <section id="seller-login-view" class="view">
+     <div class="max-w-xl mx-auto px-5 py-10 sm:py-16">
+      <button id="back-from-seller-login" data-template-id="back-seller-button" type="button" class="canva-button text-teal-800 font-bold flex items-center gap-2 mb-7" style="color: rgb(7, 92, 82);"><i data-lucide="arrow-left" width="18"></i><span data-template-id="back-seller-button-label" class="canva-text" style="color: rgb(7, 92, 82); font-weight: 700; font-style: normal; font-size: 16px;">Kembali ke halaman awal</span></button>
+      <div data-template-id="seller-login-panel" class="canva-panel bg-white rounded-[26px] p-6 sm:p-9 shadow-xl shadow-teal-950/10 border border-emerald-100" style="background: rgb(255, 255, 255);">
+       <span class="inline-grid place-items-center w-12 h-12 rounded-2xl bg-orange-100 text-orange-600"><i data-lucide="store"></i></span>
+       <h2 data-template-id="seller-login-title" class="canva-text text-3xl font-bold text-teal-950 mt-5" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 24px;">Masuk sebagai Penjual</h2>
+       <p data-template-id="seller-login-desc" class="canva-text text-slate-600 mt-2" style="color: rgb(71, 85, 105); font-weight: 400; font-style: normal; font-size: 16px;">Masukkan kode penjual untuk membuka dashboard pesanan masuk.</p>
+       <form id="seller-form" class="mt-7 space-y-5" novalidate="">
+        <div>
+         <label data-template-id="seller-passcode-label" class="canva-text font-bold text-sm block mb-2" for="seller-passcode" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Kode Penjual / Passcode Stand</label><input id="seller-passcode" type="text" required="" autocomplete="off" autocapitalize="none" spellcheck="false" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white">
+         <p data-template-id="seller-passcode-helper" class="canva-text text-sm text-slate-500 mt-2" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 14px;">Kode diperlukan untuk masuk ke dashboard penjual.</p>
+        </div>
+        <p id="seller-form-error" class="text-sm font-semibold text-red-700 hidden-soft" aria-live="polite"></p><button data-template-id="seller-login-submit" type="submit" class="canva-button w-full rounded-xl py-3.5 bg-orange-500 text-white font-bold hover:bg-orange-600" style="background: rgb(249, 115, 22); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Masuk ke Dashboard</button>
+       </form>
+      </div>
+     </div>
+    </section>
+    <section id="seller-view" class="view">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+       <div>
+        <p data-template-id="seller-eyebrow" class="canva-text text-sm font-bold uppercase tracking-widest text-teal-700" style="color: rgb(8, 127, 114); font-weight: 700; font-style: normal; font-size: 13px;">DASHBOARD PENJUAL</p>
+        <h2 data-template-id="seller-title" class="canva-text text-3xl font-bold text-teal-950 mt-1" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 24px;">Pesanan masuk</h2>
+        <p data-template-id="seller-description" class="canva-text text-slate-600 mt-1" style="color: rgb(71, 85, 105); font-weight: 400; font-style: normal; font-size: 16px;">Tinjau pesanan demo dan pesanan baru dari pembeli dalam sesi ini.</p>
+        <div class="flex items-center gap-3 mt-3">
+         <span data-template-id="live-indicator" class="canva-tag inline-flex items-center gap-2 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1.5 text-xs font-bold" style="color: rgb(22, 101, 52); font-weight: 700;"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span data-template-id="live-label" class="canva-text" style="color: rgb(22, 101, 52); font-weight: 700; font-style: normal; font-size: 16px;">Live</span></span><span id="last-sync-time" data-template-id="last-sync-time" class="canva-text text-xs text-slate-500" style="color: rgb(100, 116, 139); font-size: 12px;"></span>
+        </div>
+       </div>
+       <div class="flex flex-wrap gap-2"><button id="refresh-orders" data-template-id="refresh-orders-button" type="button" class="canva-button rounded-xl border border-teal-700 px-4 py-2.5 text-teal-800 font-bold bg-white" style="color: rgb(7, 92, 82); font-weight: 700;"><i data-lucide="refresh-cw" width="16"></i><span data-template-id="refresh-orders-label" class="canva-text" style="color: rgb(7, 92, 82); font-weight: 700; font-style: normal; font-size: 14px;">Muat ulang</span></button><select id="status-filter" class="filter-select" aria-label="Filter status"><option value="all">Semua status</option><option value="Menunggu">Menunggu</option><option value="Diterima">Diterima</option><option value="Dibatalkan">Dibatalkan</option></select><select id="pickup-filter" class="filter-select" aria-label="Filter jam pengambilan"><option value="all">Semua jam</option><option value="Istirahat Ke-1">Istirahat Ke-1</option><option value="Istirahat Ke-2">Istirahat Ke-2</option></select>
+       </div>
+      </div>
+      <section data-template-id="menu-editor-panel" class="canva-panel bg-white rounded-2xl border border-emerald-100 p-5 mb-6" aria-labelledby="menu-editor-title" style="background: rgb(255, 255, 255);">
+       <h3 id="menu-editor-title" data-template-id="menu-editor-title" class="canva-text text-xl font-bold text-teal-950" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 19px;">Edit Menu</h3>
+       <form id="menu-editor-form" class="grid md:grid-cols-2 gap-4 mt-4" novalidate="">
+        <div class="md:col-span-2">
+         <label data-template-id="menu-select-label" class="canva-text font-bold text-sm block mb-2" for="menu-editor-select" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Pilih Menu</label><select id="menu-editor-select" class="filter-select w-full"></select>
+        </div>
+        <div>
+         <label data-template-id="menu-name-label" class="canva-text font-bold text-sm block mb-2" for="menu-editor-name" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Nama Menu</label><input id="menu-editor-name" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white" required="">
+        </div>
+        <div>
+         <label data-template-id="menu-price-label" class="canva-text font-bold text-sm block mb-2" for="menu-editor-price" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Harga Menu (Rupiah)</label><input id="menu-editor-price" type="number" min="1" step="1" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white" required="">
+        </div>
+        <div class="md:col-span-2">
+         <label data-template-id="menu-description-label" class="canva-text font-bold text-sm block mb-2" for="menu-editor-description" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Deskripsi Menu</label><textarea id="menu-editor-description" rows="3" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white"></textarea>
+        </div>
+        <div class="md:col-span-2 flex flex-wrap items-center gap-3">
+         <button data-template-id="save-menu-button" type="submit" class="canva-button rounded-xl px-5 py-3 bg-teal-700 text-white font-bold hover:bg-teal-800" style="background: rgb(8, 127, 114); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Simpan Perubahan</button>
+         <p id="menu-editor-error" class="hidden-soft text-sm font-semibold text-red-700" aria-live="polite"></p>
+        </div>
+       </form>
+      </section>
+      <section data-template-id="qris-management-panel" class="canva-panel bg-white rounded-2xl border border-emerald-100 p-5 mb-6" aria-labelledby="qris-management-title" style="background: rgb(255, 255, 255);">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+         <h3 id="qris-management-title" data-template-id="qris-management-title" class="canva-text text-xl font-bold text-teal-950" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 19px;">Kelola QRIS</h3>
+         <p data-template-id="qris-management-desc" class="canva-text text-sm text-slate-600 mt-1" style="color: rgb(71, 85, 105); font-weight: 400; font-style: normal; font-size: 16px;">Atur QRIS yang tampil saat pembeli memilih pembayaran QRIS.</p>
+        </div><button id="qris-toggle-button" data-template-id="qris-toggle-button" type="button" class="canva-button rounded-xl px-4 py-2.5 bg-orange-500 text-white font-bold" style="background: rgb(249, 115, 22); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Tambah QRIS</button>
+       </div>
+       <div id="qris-preview-wrap" class="hidden-soft mt-4 flex items-center gap-4">
+        <img id="seller-qris-preview" class="w-28 h-28 object-contain rounded-xl border border-emerald-100 bg-white" alt="QRIS aktif"><span id="qris-active-label" data-template-id="qris-active-label" class="canva-text text-sm font-semibold text-teal-700" style="color: rgb(8, 127, 114); font-weight: 700; font-style: normal; font-size: 16px;">QRIS aktif</span>
+       </div>
+       <form id="qris-form" class="hidden-soft mt-4 flex flex-col sm:flex-row gap-3" novalidate="">
+        <label class="sr-only" for="qris-image-url">URL gambar QRIS</label><input id="qris-image-url" type="url" class="flex-1 rounded-xl border border-slate-300 px-4 py-3 bg-white" placeholder="https://.../qris.png"><button data-template-id="save-qris-button" type="submit" class="canva-button rounded-xl px-5 py-3 bg-teal-700 text-white font-bold" style="background: rgb(8, 127, 114); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Simpan QRIS</button>
+       </form>
+      </section>
+      <div class="grid sm:grid-cols-3 gap-4 mb-6">
+       <div data-template-id="summary-card-one" class="canva-card bg-white rounded-2xl border border-emerald-100 p-4" style="background: rgb(255, 255, 255);">
+        <p data-template-id="summary-one-label" class="canva-text text-sm text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 14px;">Total pesanan</p><strong id="summary-total" class="text-3xl text-teal-950"></strong>
+       </div>
+       <div data-template-id="summary-card-two" class="canva-card bg-white rounded-2xl border border-emerald-100 p-4" style="background: rgb(255, 255, 255);">
+        <p data-template-id="summary-two-label" class="canva-text text-sm text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 14px;">Menunggu respons</p><strong id="summary-waiting" class="text-3xl text-orange-600"></strong>
+       </div>
+       <div data-template-id="summary-card-three" class="canva-card bg-white rounded-2xl border border-emerald-100 p-4" style="background: rgb(255, 255, 255);">
+        <p data-template-id="summary-three-label" class="canva-text text-sm text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 14px;">Sudah diterima</p><strong id="summary-accepted" class="text-3xl text-teal-700"></strong>
+       </div>
+      </div>
+      <div id="order-list" class="grid lg:grid-cols-2 gap-4"></div>
+      <p id="seller-empty" data-template-id="seller-empty" class="canva-text hidden-soft text-center rounded-2xl bg-white py-10 text-slate-500" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 16px;">Tidak ada pesanan yang sesuai dengan filter saat ini.</p>
+     </div>
+    </section>
+   </main>
+   <div id="toast" class="toast rounded-2xl bg-teal-950 text-white shadow-2xl px-5 py-4 flex gap-3" role="status" aria-live="polite"><i id="toast-icon" data-lucide="check-circle" class="text-emerald-300"></i>
+    <p id="toast-message" class="text-sm font-semibold"></p>
+   </div>
+   <div id="cancel-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
+    <div data-template-id="cancel-modal-panel" class="canva-panel bg-white w-full max-w-md rounded-[25px] p-6 shadow-2xl" style="background: rgb(255, 255, 255);">
+     <div class="flex justify-between gap-3">
+      <div>
+       <h2 id="cancel-modal-title" data-template-id="cancel-modal-title" class="canva-text text-2xl font-bold text-teal-950" style="color: rgb(6, 78, 69); font-weight: 700; font-style: normal; font-size: 24px;">Batalkan pesanan?</h2>
+       <p data-template-id="cancel-modal-desc" class="canva-text text-slate-600 mt-1" style="color: rgb(71, 85, 105); font-weight: 400; font-style: normal; font-size: 15px;">Pilih alasan agar pembeli mendapat informasi yang jelas.</p>
+      </div><button id="close-modal" type="button" aria-label="Tutup dialog" class="text-slate-500"><i data-lucide="x"></i></button>
+     </div><label data-template-id="cancel-reason-label" class="canva-text font-bold text-sm block mt-5 mb-2" for="cancel-reason" style="color: rgb(23, 58, 54); font-weight: 700; font-style: normal; font-size: 16px;">Alasan pembatalan</label> <select id="cancel-reason" class="filter-select w-full"><option value="">Pilih alasan pembatalan</option><option value="Stok habis">Stok habis</option><option value="Kantin tidak dapat melayani">Kantin tidak dapat melayani</option></select>
+     <p id="cancel-error" class="hidden-soft text-sm font-semibold text-red-700 mt-2"></p>
+     <div class="flex gap-3 mt-6"><button id="cancel-modal-back" data-template-id="cancel-modal-back" type="button" class="canva-button flex-1 rounded-xl py-3 bg-slate-100 text-slate-700 font-bold" style="background: rgb(241, 245, 249); color: rgb(51, 65, 85); font-weight: 700; font-style: normal; font-size: 16px;">Kembali</button><button id="confirm-cancel" data-template-id="confirm-cancel" type="button" class="canva-button flex-1 rounded-xl py-3 bg-red-600 text-white font-bold" style="background: rgb(220, 38, 38); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Batalkan Pesanan</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script src="/_sdk/c6bcadf20ce5820f.editing_sdk.js" integrity="sha512-LVukVCTKnKSxy98w+wCVzDAxVXBG2vy32XblXlmJD9CPFnF2/FVc75CFngl41IdXcX3sVHJc9olw64zrPM/FIA=="></script>
+  <script>
+    const menuItems = [
+      { id:"m1", emoji:"🍛", name:"Nasi Campur", description:"Nasi hangat, ayam crispy, sambal dan lalapan.", price:15000, stock:12 },
+      { id:"m2", emoji:"🍜", name:"Mie Goreng Kantin", description:"Mie goreng gurih dengan telur dan sayuran.", price:12000, stock:9 },
+      { id:"m3", emoji:"🥪", name:"Roti Bakar Cokelat", description:"Roti panggang lembut dengan isian cokelat.", price:9000, stock:14 },
+      { id:"m4", emoji:"🧋", name:"Es Teh Jumbo", description:"Teh manis dingin untuk teman makan siang.", price:5000, stock:20 },
+      { id:"m5", emoji:"🥟", name:"Dimsum Ayam", description:"Empat dimsum ayam dengan saus pilihan.", price:10000, stock:8 },
+      { id:"m6", emoji:"🥛", name:"Susu Cokelat", description:"Susu cokelat dingin yang menyegarkan.", price:7000, stock:11 }
+    ];
+    const state = {
+      buyer:null, cart:{}, pickup:"", payment:"", qrisUrl:"", latestOrderId:null, pendingOrder:null, cancelId:null, lastSync:new Date(), lastOrderCount:3,
+      orders:[
+        { id:"EK-2408", demo:true, buyer:{name:"Alya Putri",email:"alya@sekolah.id",phone:"0812-5555-1020"}, items:[{name:"Nasi Ayam Crispy",qty:1,price:15000},{name:"Es Teh Jumbo",qty:1,price:5000}], pickup:"Istirahat Ke-1", payment:"QRIS", status:"Menunggu", total:20000 },
+        { id:"EK-2407", demo:true, buyer:{name:"Bima Pratama",email:"bima@sekolah.id",phone:"0813-7777-0401"}, items:[{name:"Mie Goreng Kantin",qty:2,price:12000}], pickup:"Istirahat Ke-2", payment:"Cash", status:"Diproses", total:24000 },
+        { id:"EK-2406", demo:true, buyer:{name:"Citra N.",email:"citra@sekolah.id",phone:"0812-9000-5555"}, items:[{name:"Roti Bakar Cokelat",qty:1,price:9000}], pickup:"Istirahat Ke-1", payment:"Cash", status:"Dibatalkan", reason:"Stok habis", total:9000 }
+      ]
+    };
+    const rupiah = value => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
+    const $ = id => document.getElementById(id);
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      $(id).classList.add("active");
+      const activeApp = id !== "landing-view" && id !== "buyer-login-view";
+      $("app-header").classList.toggle("hidden-soft", !activeApp);
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function toast(message, type="success") {
+      $("toast-message").textContent = message;
+      $("toast-icon").setAttribute("data-lucide", type === "error" ? "circle-alert" : "check-circle");
+      $("toast").classList.add("show"); lucide.createIcons();
+      clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3300);
+    }
+    function renderMenu() {
+      $("menu-list").innerHTML = menuItems.map(item => {
+        const qty=state.cart[item.id]||0;
+        return `<article class="menu-card bg-white rounded-2xl p-4 flex gap-4">
+          <div class="food-emoji" aria-hidden="true">${item.emoji}</div>
+          <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><h3 class="font-bold text-teal-950">${item.name}</h3><strong class="text-teal-700 whitespace-nowrap">${rupiah(item.price)}</strong></div>
+          <p class="text-sm text-slate-600 mt-1 leading-snug">${item.description}</p><div class="flex justify-between items-center mt-3"><span class="text-xs font-bold text-slate-500">Stok: ${item.stock-qty}</span>
+          <div class="qty-control flex items-center gap-2"><button type="button" data-action="minus" data-id="${item.id}" aria-label="Kurangi ${item.name}"><i data-lucide="minus" width="15"></i></button><b class="w-5 text-center">${qty}</b><button type="button" data-action="plus" data-id="${item.id}" aria-label="Tambah ${item.name}" ${qty>=item.stock?"disabled":""}><i data-lucide="plus" width="15"></i></button></div></div></div></article>`;
+      }).join("");
+      lucide.createIcons();
+    }
+    function cartDetails() { return menuItems.filter(i=>state.cart[i.id]).map(i=>({...i,qty:state.cart[i.id]})); }
+    function renderCart() {
+      const details=cartDetails(), total=details.reduce((n,i)=>n+i.price*i.qty,0), count=details.reduce((n,i)=>n+i.qty,0);
+      $("cart-count").textContent=count; $("cart-subtotal").textContent=rupiah(total); $("cart-total").textContent=rupiah(total);
+      $("cart-empty").classList.toggle("hidden-soft",details.length>0);
+      $("cart-items").innerHTML=details.map(i=>`<div class="flex items-center justify-between gap-2 text-sm"><div><b class="block text-teal-950">${i.name}</b><span class="text-slate-500">${i.qty} × ${rupiah(i.price)}</span></div><button type="button" data-remove="${i.id}" class="text-red-600 p-2" aria-label="Hapus ${i.name}"><i data-lucide="trash-2" width="17"></i></button></div>`).join("");
+      lucide.createIcons();
+    }
+    function updateCart(id, delta) {
+      const item=menuItems.find(i=>i.id===id), next=Math.max(0,Math.min(item.stock,(state.cart[id]||0)+delta));
+      if(next===0) delete state.cart[id]; else state.cart[id]=next;
+      renderMenu(); renderCart();
+      if(delta>0 && next>0) toast(item.name+" ditambahkan ke keranjang.");
+    }
+    function statusClass(status){ return status==="Diterima"?"status-diterima":status==="Diproses"?"status-diproses":status==="Selesai"?"status-selesai":status==="Dibatalkan"?"status-dibatalkan":"status-menunggu"; }
+    function renderReceipt() {
+      const order=state.orders.find(o=>o.id===state.latestOrderId); if(!order) return;
+      $("receipt-number").textContent=order.id; $("receipt-buyer").textContent=order.buyer.name; $("receipt-class").textContent="Kelas "+(order.buyer.class||"-"); $("receipt-contact").textContent=order.buyer.email+" · "+order.buyer.phone;
+      $("receipt-pickup").textContent=order.pickup; $("receipt-method").textContent=order.payment; $("receipt-total").textContent=rupiah(order.total);
+      $("receipt-status").innerHTML=`<span class="status ${statusClass(order.status)}">${order.status}</span>`;
+      $("receipt-items").innerHTML=order.items.map(i=>`<div class="flex justify-between gap-3"><span>${i.name} <b>×${i.qty}</b></span><b>${rupiah(i.price*i.qty)}</b></div>`).join("");
+      const reason=$("receipt-cancel-reason"); reason.textContent=order.reason ? "Alasan pembatalan: "+order.reason : ""; reason.classList.toggle("hidden-soft",!order.reason); $("receipt-last-updated").textContent="Diperbarui langsung · "+state.lastSync.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+    }
+    let editingMenuId = menuItems[0].id;
+    let dataReady = false;
+    const orderDataHandler = {
+      onDataChanged(data) {
+        const savedOrders = (data || []).filter(r => r.order_id).map(r => ({
+          id:r.order_id, demo:false, __backendId:r.__backendId,
+          buyer:{name:r.buyer_name||"-",class:r.buyer_class||"-",email:r.buyer_email||"-",phone:r.buyer_phone||"-"},
+          items:(()=>{try{return JSON.parse(r.items_json||"[]")}catch(_){return []}})(), pickup:r.pickup_time||"-", payment:r.payment_method||"-",
+          status:r.status||"Diterima", total:Number(r.total)||0, created_at:r.created_at, updated_at:r.updated_at
+        }));
+        const demos=state.orders.filter(o=>o.demo);
+        state.orders=[...savedOrders,...demos].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+        state.lastSync=new Date(); dataReady=true;
+        renderOrders();
+        if(state.latestOrderId) renderReceipt();
+        $("last-sync-time").textContent="Pembaruan terakhir: "+state.lastSync.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+      }
+    };
+    function loadMenuEditor() {
+      const item=menuItems.find(i=>i.id===editingMenuId) || menuItems[0];
+      editingMenuId=item.id; $("menu-editor-name").value=item.name; $("menu-editor-description").value=item.description; $("menu-editor-price").value=item.price;
+    }
+    function saveMenuEdit(e) {
+      e.preventDefault();
+      const name=$("menu-editor-name").value.trim(), description=$("menu-editor-description").value.trim(), price=Number($("menu-editor-price").value);
+      if(!name){ $("menu-editor-error").textContent="Nama menu wajib diisi."; $("menu-editor-error").classList.remove("hidden-soft"); return; }
+      if(!Number.isFinite(price)||price<=0||!Number.isInteger(price)){ $("menu-editor-error").textContent="Harga harus berupa angka Rupiah positif."; $("menu-editor-error").classList.remove("hidden-soft"); return; }
+      const item=menuItems.find(i=>i.id===editingMenuId); item.name=name; item.description=description; item.price=price;
+      $("menu-editor-error").classList.add("hidden-soft"); renderMenu(); renderCart(); toast("Perubahan menu berhasil disimpan.");
+    }
+    function renderOrders() {
+      const status=$("status-filter").value,pickup=$("pickup-filter").value;
+      $("last-sync-time").textContent="Pembaruan terakhir: "+state.lastSync.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+      const filtered=state.orders.filter(o=>(status==="all"||o.status===status)&&(pickup==="all"||o.pickup===pickup));
+      $("summary-total").textContent=state.orders.length; $("summary-waiting").textContent=state.orders.filter(o=>o.status==="Menunggu").length; $("summary-accepted").textContent=state.orders.filter(o=>o.status==="Diterima").length;
+      $("seller-empty").classList.toggle("hidden-soft",filtered.length>0);
+      $("order-list").innerHTML=filtered.map(o=>`<article class="bg-white rounded-2xl border border-emerald-100 p-5 shadow-sm"><div class="flex justify-between gap-3"><div><div class="flex gap-2 items-center"><h3 class="font-bold text-teal-950">${o.id}</h3>${o.demo?'<span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-500 rounded-full px-2 py-1">Demo</span>':'<span class="text-[10px] font-bold uppercase tracking-wider bg-orange-100 text-orange-700 rounded-full px-2 py-1">Baru</span>'}</div><p class="text-sm text-slate-600 mt-1">${o.buyer.name} · Kelas ${o.buyer.class||"-"} · ${o.pickup}</p></div><span class="status ${statusClass(o.status)}">${o.status}</span></div><div class="border-y border-emerald-100 my-4 py-3 text-sm">${o.items.map(i=>`<div class="flex justify-between"><span>${i.name} ×${i.qty}</span><span>${rupiah(i.price*i.qty)}</span></div>`).join("")}</div><div class="flex justify-between items-center"><b class="text-teal-800">${rupiah(o.total)}</b>${o.status!=="Selesai"&&o.status!=="Dibatalkan"?`<div class="flex gap-2"><select data-status="${o.id}" class="filter-select text-sm"><option ${o.status==="Diterima"?"selected":""}>Diterima</option><option ${o.status==="Diproses"?"selected":""}>Diproses</option><option ${o.status==="Selesai"?"selected":""}>Selesai</option></select><button type="button" data-cancel="${o.id}" class="rounded-lg bg-red-50 text-red-700 px-3 py-2 text-sm font-bold">Batalkan</button></div>`:""}</div>${o.reason?`<p class="text-xs text-red-700 mt-3">Alasan: ${o.reason}</p>`:""}</article>`).join("");
+    }
+    async function createOrder() {
+      const items=cartDetails(), total=items.reduce((n,i)=>n+i.price*i.qty,0);
+      if(!items.length){ toast("Keranjang masih kosong. Tambahkan menu terlebih dahulu.","error"); return; }
+      if(!state.buyer||!state.buyer.name||!state.buyer.class){ toast("Data pembeli belum lengkap. Silakan masuk kembali.","error"); return; }
+      if(!state.pickup||!state.payment){ toast("Lengkapi jam pengambilan dan metode pembayaran.","error"); return; }
+      const now=new Date().toISOString(), id="EK-"+now.replace(/\\D/g,"").slice(-12)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+      const order={id,demo:false,buyer:{...state.buyer},items:items.map(i=>({name:i.name,qty:i.qty,price:i.price})),pickup:state.pickup,payment:state.payment,status:"Diterima",total,created_at:now,updated_at:now};
+      const buttons=[$("pay-now-button"),$("cash-order-button")]; buttons.forEach(b=>b.disabled=true);
+      try {
+        // Pesanan Cash bersifat lokal untuk demo agar tidak bergantung pada koneksi/API.
+        if(state.payment==="Cash") {
+          if(state.orders.some(o=>o.id===id)) throw new Error("ID pesanan sudah digunakan");
+          state.orders=[order,...state.orders.filter(o=>o.id!==id)];
+        } else {
+          if(!window.dataSdk||!dataReady) throw new Error("Sinkronisasi QRIS belum siap");
+          const result=await window.dataSdk.create({order_id:id,buyer_name:order.buyer.name,buyer_class:order.buyer.class,buyer_email:order.buyer.email,buyer_phone:order.buyer.phone,items_json:JSON.stringify(order.items),total,pickup_time:order.pickup,payment_method:order.payment,status:order.status,created_at:now,updated_at:now});
+          if(!result.isOk) throw result.error||new Error("Penyimpanan QRIS gagal");
+          state.orders=[order,...state.orders.filter(o=>o.id!==id)];
+        }
+        state.latestOrderId=id; state.cart={}; state.pendingOrder=null; state.lastSync=new Date();
+        renderMenu();renderCart();renderOrders();renderReceipt(); $("view-latest-order").classList.remove("hidden-soft"); showView("receipt-view"); toast(state.payment==="Cash"?"Pesanan cash berhasil dibuat":"Pesanan berhasil dibuat dan dikirim ke penjual.");
+      } catch(error) { toast("Pesanan gagal dibuat: "+(error.message||"terjadi kesalahan yang tidak diketahui"),"error"); }
+      finally { buttons.forEach(b=>b.disabled=false); }
+    }
+
+    $("buyer-access").onclick=()=>showView("buyer-login-view");
+    $("seller-access").onclick=()=>showView("seller-login-view");
+    $("back-from-seller-login").onclick=()=>showView("landing-view");
+    $("seller-form").addEventListener("submit",e=>{e.preventDefault(); const code=$("seller-passcode").value; if(code!=="mankantin"){ $("seller-form-error").textContent=code ? "Kode penjual salah. Masukkan kode yang tepat." : "Kode penjual wajib diisi."; $("seller-form-error").classList.remove("hidden-soft"); return; } $("seller-form-error").classList.add("hidden-soft"); $("role-indicator").textContent="Penjual · Demo"; renderOrders(); showView("seller-view"); toast("Login penjual berhasil."); });
+    $("header-home").onclick=()=>showView("landing-view");
+    $("logout-button").onclick=()=>{ state.buyer=null; state.cart={}; state.pickup=""; state.payment=""; $("buyer-form").reset(); $("pickup-time").value=""; document.querySelectorAll('input[name="payment"]').forEach(i=>i.checked=false); showView("landing-view"); toast("Anda telah keluar dari sesi demo."); };
+    $("back-from-login").onclick=()=>showView("landing-view");
+    $("buyer-form").addEventListener("submit",e=>{e.preventDefault(); const name=$("buyer-name").value.trim(),buyerClass=$("buyer-class").value,email=$("buyer-email").value.trim(),phone=$("buyer-phone").value.trim(); if(!name||!buyerClass||!email||!phone||!( $("buyer-email").checkValidity())){ $("buyer-form-error").textContent="Lengkapi nama, kelas, email yang valid, dan nomor telepon terlebih dahulu."; $("buyer-form-error").classList.remove("hidden-soft"); return; } state.buyer={name,class:buyerClass,email,phone}; $("buyer-greeting").textContent="Halo, "+name+"! Pilih menu untuk pesananmu."; $("role-indicator").textContent="Pembeli"; $("buyer-form-error").classList.add("hidden-soft"); renderMenu();renderCart();showView("catalog-view");toast("Data pembeli berhasil diverifikasi.");});
+    $("menu-list").onclick=e=>{const b=e.target.closest("button[data-action]"); if(b) updateCart(b.dataset.id,b.dataset.action==="plus"?1:-1);};
+    $("cart-items").onclick=e=>{const b=e.target.closest("button[data-remove]");if(b){delete state.cart[b.dataset.remove];renderMenu();renderCart();toast("Item dihapus dari keranjang.");}};
+    $("pickup-time").onchange=e=>state.pickup=e.target.value;
+    document.querySelectorAll('input[name="payment"]').forEach(r=>r.onchange=e=>state.payment=e.target.value);
+    $("checkout-button").onclick=()=>{if(!cartDetails().length)return toast("Keranjang masih kosong. Pilih menu terlebih dahulu.","error");if(!state.pickup)return toast("Pilih jam pengambilan terlebih dahulu.","error");if(!state.payment)return toast("Pilih metode pembayaran terlebih dahulu.","error");$("payment-title").textContent=state.payment==="QRIS"?"Pembayaran QRIS Demo":"Pesanan Cash";$("payment-description").textContent=state.payment==="QRIS"?"Pindai kode simulasi berikut lalu tekan Bayar Sekarang. Tidak ada transaksi nyata.":"Bayar tunai langsung di stand saat mengambil pesanan."; $("qris-box").classList.toggle("hidden-soft",state.payment!=="QRIS");$("cash-box").classList.toggle("hidden-soft",state.payment!=="Cash");showView("payment-view");};
+    $("back-payment").onclick=()=>showView("catalog-view"); $("pay-now-button").onclick=createOrder; $("cash-order-button").onclick=createOrder;
+    $("back-catalog").onclick=()=>{renderMenu();renderCart();showView("catalog-view");}; $("receipt-home").onclick=()=>showView("landing-view"); $("view-latest-order").onclick=()=>{renderReceipt();showView("receipt-view");};
+    $("menu-editor-select").innerHTML=menuItems.map(i=>`<option value="${i.id}">${i.name}</option>`).join("");
+    $("menu-editor-select").onchange=e=>{editingMenuId=e.target.value;loadMenuEditor();};
+    $("menu-editor-form").addEventListener("submit",saveMenuEdit); loadMenuEditor(); renderQris();
+    $("status-filter").onchange=renderOrders;$("pickup-filter").onchange=renderOrders;$("refresh-orders").onclick=async()=>{const button=$("refresh-orders");button.disabled=true;button.classList.add("opacity-60");await initializeOrderSync();button.disabled=false;button.classList.remove("opacity-60");toast(dataReady?"Daftar pesanan berhasil dimuat ulang.":"Pesanan belum tersinkron.",dataReady?"success":"error");};
+    function renderQris(){ const has=Boolean(state.qrisUrl); $("qris-preview-wrap").classList.toggle("hidden-soft",!has); $("qris-form").classList.add("hidden-soft"); $("qris-toggle-button").textContent=has?"Ganti QRIS":"Tambah QRIS"; if(has){$("seller-qris-preview").src=state.qrisUrl;$("buyer-qris-image").src=state.qrisUrl;$("buyer-qris-image").classList.remove("hidden-soft");$("qris-demo-grid").classList.add("hidden-soft");}else{$("buyer-qris-image").classList.add("hidden-soft");$("qris-demo-grid").classList.remove("hidden-soft");} }
+    $("qris-toggle-button").onclick=()=>{$("qris-form").classList.toggle("hidden-soft");$("qris-image-url").focus();};
+    $("qris-form").addEventListener("submit",e=>{e.preventDefault();const url=$("qris-image-url").value.trim();if(!url){toast("QRIS belum diisi.","error");return;}if(!/^https:\/\//i.test(url)){toast("Gagal menyimpan QRIS. Gunakan URL gambar HTTPS.","error");return;}state.qrisUrl=url;$("qris-image-url").value="";renderQris();toast("QRIS berhasil disimpan dan diperbarui.");});
+    $("order-list").onclick=async e=>{const status=e.target.closest("[data-status]"),cancel=e.target.closest("[data-cancel]");if(status){const o=state.orders.find(x=>x.id===status.dataset.status);if(!o||o.demo)return toast("Pesanan demo tidak dapat disinkronkan.","error");const previous=o.status,statusValue=status.value;o.status=statusValue;renderOrders();if(o.id===state.latestOrderId){renderReceipt();}const result=await window.dataSdk.update({order_id:o.id,buyer_name:o.buyer.name,buyer_class:o.buyer.class||"-",buyer_email:o.buyer.email,buyer_phone:o.buyer.phone,items_json:JSON.stringify(o.items),total:o.total,pickup_time:o.pickup,payment_method:o.payment,status:statusValue,created_at:o.created_at||new Date().toISOString(),updated_at:new Date().toISOString(),__backendId:o.__backendId});if(!result.isOk){o.status=previous;renderOrders();if(o.id===state.latestOrderId)renderReceipt();return toast("Status belum tersimpan. Periksa koneksi lalu coba lagi.","error");}state.lastSync=new Date();toast("Status pesanan "+o.id+" diperbarui menjadi "+o.status+".");}if(cancel){state.cancelId=cancel.dataset.cancel;$("cancel-reason").value="";$("cancel-error").classList.add("hidden-soft");$("cancel-modal").classList.add("open");}};
+    function closeModal(){$("cancel-modal").classList.remove("open");state.cancelId=null;}
+    $("close-modal").onclick=closeModal;$("cancel-modal-back").onclick=closeModal;
+    $("confirm-cancel").onclick=async()=>{const reason=$("cancel-reason").value;if(!reason){$("cancel-error").textContent="Pilih alasan pembatalan terlebih dahulu."; $("cancel-error").classList.remove("hidden-soft");return;}const o=state.orders.find(x=>x.id===state.cancelId);if(!o||o.demo)return toast("Pesanan demo tidak dapat diubah.","error");const previous={status:o.status,reason:o.reason};o.status="Dibatalkan";o.reason=reason;closeModal();renderOrders();const result=await window.dataSdk.update({order_id:o.id,buyer_name:o.buyer.name,buyer_class:o.buyer.class||"-",buyer_email:o.buyer.email,buyer_phone:o.buyer.phone,items_json:JSON.stringify(o.items),total:o.total,pickup_time:o.pickup,payment_method:o.payment,status:o.status,created_at:o.created_at||new Date().toISOString(),updated_at:new Date().toISOString(),__backendId:o.__backendId});if(!result.isOk){o.status=previous.status;o.reason=previous.reason;renderOrders();return toast("Pembatalan belum tersimpan. Periksa koneksi lalu coba lagi.","error");}state.lastSync=new Date();if(o.id===state.latestOrderId)renderReceipt();toast("Pesanan "+o.id+" dibatalkan.");};
+    async function initializeOrderSync(){
+      if(!window.dataSdk){ toast("Sinkronisasi pesanan tidak tersedia.","error"); return; }
+      const result=await window.dataSdk.init(orderDataHandler);
+      if(!result.isOk){ toast("Gagal menyambungkan pesanan ke dashboard penjual.","error"); }
+    }
+    document.addEventListener("DOMContentLoaded",()=>{ lucide.createIcons(); initializeOrderSync(); });
+  </script>
+ 
+</body></html>
